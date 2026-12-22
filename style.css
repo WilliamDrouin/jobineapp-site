@@ -1,0 +1,170 @@
+/*
+ * Jobine, site statique. Toutes les valeurs du look sont ici, en variables.
+ * Recopiées du thème central de l'app (src/theme/palette.js, tailwind.config.js, DESIGN.md).
+ * Pour changer le look : changer seulement ces variables.
+ */
+:root {
+  /* Couleurs (rôles de palette.js) */
+  --contenu: #17202B;        /* neutre-900 : texte principal */
+  --contenu-doux: #3D4A57;   /* neutre-700 : texte secondaire */
+  --sur-couleur: #FFFFFF;
+  --fond: #F4F6F9;           /* neutre-50 */
+  --surface: #FFFFFF;
+  --ligne: #C9D1D9;          /* neutre-300 */
+  --marque: #284766;         /* acier-700 */
+  --marque-fonce: #1D3650;   /* acier-800 */
+  --marque-pale: #F2F6FA;    /* acier-50 */
+  --marque-trait: #97B2CC;   /* acier-300 */
+  --accent: #C2410C;         /* securite-600 */
+  --accent-pale: #FFF1E5;    /* securite-50 */
+  --accent-texte: #7A2E00;   /* securite-800 */
+
+  /* Texte : rien sous 18 px [taille, interligne] */
+  --texte-lg: 18px;  --ligne-lg: 26px;
+  --texte-xl: 20px;  --ligne-xl: 28px;
+  --texte-2xl: 24px; --ligne-2xl: 30px;
+  --texte-3xl: 30px; --ligne-3xl: 36px;
+  --police: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Espacements (grille de 4 px), rayons, toucher */
+  --marge-ecran: 20px;
+  --ecart-bloc: 24px;
+  --ecart-carte: 12px;
+  --ecart-bouton: 16px;
+  --rayon-lg: 8px;
+  --rayon-xl: 12px;
+  --rayon-2xl: 16px;
+  --toucher: 56px;
+  --largeur-lisible: 768px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--contenu);
+  font-family: var(--police);
+  font-size: var(--texte-lg);
+  line-height: var(--ligne-lg);
+  overflow-wrap: break-word;
+}
+
+.page {
+  max-width: var(--largeur-lisible);
+  margin: 0 auto;
+  padding: var(--ecart-bloc) var(--marge-ecran);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ecart-bloc);
+}
+
+.entete {
+  background: var(--marque);
+  color: var(--sur-couleur);
+}
+.entete .page { padding-top: var(--ecart-carte); padding-bottom: var(--ecart-carte); }
+.marque {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toucher);
+  color: var(--sur-couleur);
+  font-size: var(--texte-2xl);
+  line-height: var(--ligne-2xl);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+h1 {
+  margin: 0;
+  font-size: var(--texte-3xl);
+  line-height: var(--ligne-3xl);
+  font-weight: 800;
+}
+h2 {
+  margin: 0;
+  font-size: var(--texte-2xl);
+  line-height: var(--ligne-2xl);
+  font-weight: 800;
+}
+p { margin: 0; }
+
+.intro { font-size: var(--texte-xl); line-height: var(--ligne-xl); }
+
+.carte {
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-xl);
+  padding: var(--marge-ecran);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ecart-carte);
+}
+
+.liste { margin: 0; padding-left: var(--marge-ecran); display: flex; flex-direction: column; gap: var(--ecart-carte); }
+
+.essai {
+  background: var(--marque-pale);
+  border: 2px solid var(--marque-trait);
+  border-radius: var(--rayon-xl);
+  padding: var(--marge-ecran);
+  font-weight: 600;
+}
+
+.encadre {
+  background: var(--accent-pale);
+  border: 3px solid var(--accent);
+  border-radius: var(--rayon-2xl);
+  padding: var(--marge-ecran);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ecart-carte);
+}
+.encadre strong {
+  color: var(--accent-texte);
+  font-size: var(--texte-2xl);
+  line-height: var(--ligne-2xl);
+  font-weight: 800;
+}
+
+a { color: var(--marque); font-weight: 700; text-underline-offset: 3px; }
+a:hover { color: var(--marque-fonce); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: var(--rayon-lg); }
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--toucher);
+  padding: 0 var(--marge-ecran);
+  background: var(--marque);
+  color: var(--sur-couleur);
+  border-radius: var(--rayon-xl);
+  font-size: var(--texte-xl);
+  line-height: var(--ligne-xl);
+  font-weight: 700;
+  text-decoration: none;
+  align-self: flex-start;
+}
+.bouton:hover { background: var(--marque-fonce); color: var(--sur-couleur); }
+
+.pied {
+  border-top: 1px solid var(--ligne);
+  background: var(--surface);
+  color: var(--contenu-doux);
+}
+.pied nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ecart-carte) var(--ecart-bloc);
+}
+.pied nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toucher);
+}
